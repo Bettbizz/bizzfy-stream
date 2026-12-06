@@ -120,9 +120,9 @@ class ContentRepository(
         }
     }
 
-    fun configHeroFallbackId(): String = provider.getConfig().home.hero.fallbackItemId
+    fun configHeroFallbackId(): String = config.home.hero.fallbackItemId
 
-    fun configHeroRowId(): String = provider.getConfig().home.hero.rowId
+    fun configHeroRowId(): String = config.home.hero.rowId
 
     private fun WatchProgressEntity.toMediaItem(progressMs: Long, durationMs: Long): MediaItem = MediaItem(
         id = itemId,

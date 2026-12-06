@@ -20,6 +20,26 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Inject football API key (if configured)
+        if: ${{ secrets.FOOTBALL_API_KEY != '' }}
+        env:
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = 'app/src/main/assets/config.default.json'
+          cfg = json.load(open(p))
+          key = os.environ.get('FOOTBALL_API_KEY','').strip()
+          if key:
+              cfg.setdefault('sources', {}).setdefault('footballApi', {})
+              cfg['sources']['footballApi']['enabled'] = True
+              cfg['sources']['footballApi']['apiKey'] = key
+              open(p, 'w').write(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n')
+              print('footballApi key injected')
+          else:
+              print('no footballApi key')
+          PY
+
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
 
