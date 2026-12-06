@@ -64,8 +64,8 @@ private fun AppNav(repo: app.bizzfy.stream.data.repo.ContentRepository) {
             NavTab.HOME -> nav.navigate("home") { launchSingleTop = true; popUpTo("home") { inclusive = false } }
             NavTab.SEARCH -> nav.navigate("search") { launchSingleTop = true }
             NavTab.LIVE -> nav.navigate("live") { launchSingleTop = true }
-            NavTab.MOVIES -> nav.navigate("catalog/movie") { launchSingleTop = true }
-            NavTab.SHOWS -> nav.navigate("catalog/series") { launchSingleTop = true }
+            NavTab.REPLAYS -> nav.navigate("catalog/replay") { launchSingleTop = true }
+            NavTab.LEAGUES -> nav.navigate("catalog/league") { launchSingleTop = true }
             NavTab.MY_LIST -> nav.navigate("mylist") { launchSingleTop = true }
             NavTab.SETTINGS -> { /* M1: settings screen not implemented yet */ }
         }
@@ -107,7 +107,7 @@ private fun AppNav(repo: app.bizzfy.stream.data.repo.ContentRepository) {
             )
         }
         composable("live") {
-            LiveTvScreen(items = liveItems, onPlay = { playItem(it) })
+            LiveTvScreen(items = liveItems, onPlay = { playItem(it) }, title = "Live Now")
         }
         composable("mylist") {
             MyListScreen(
@@ -121,12 +121,25 @@ private fun AppNav(repo: app.bizzfy.stream.data.repo.ContentRepository) {
             arguments = listOf(navArgument("kind") { type = NavType.StringType })
         ) { backStack ->
             val kind = backStack.arguments?.getString("kind").orEmpty()
-            val rowId = if (kind == "movie") "movies" else "shows"
+            val rowId = when (kind) {
+                "replay" -> "replays"
+                "league" -> "leagues"
+                else -> kind
+            }
             val items = remember(homeRows, rowId) {
                 homeRows.firstOrNull { it.id == rowId }?.items.orEmpty()
             }
-            // Reuse simple row screen for M1.
-            LiveTvScreen(items = items, onPlay = { item -> if (item.kind == "live") playItem(item) else openDetails(item) })
+            val title = when (kind) {
+                "replay" -> "Replays & Highlights"
+                "league" -> "Leagues"
+                else -> kind.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+            }
+            LiveTvScreen(
+                items = items,
+                onPlay = { item -> if (item.streams.isNotEmpty()) playItem(item) else openDetails(item) },
+                title = title,
+                emptyMessage = "No $title available yet. Add items in config.default.json."
+            )
         }
         composable(
             "details/{itemId}",

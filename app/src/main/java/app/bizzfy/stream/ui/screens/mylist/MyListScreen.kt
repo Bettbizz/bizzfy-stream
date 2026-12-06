@@ -21,17 +21,17 @@ fun MyListScreen(
 ) {
     if (items.isEmpty()) {
         Box(Modifier.fillMaxSize().background(BizzfyColors.Background).padding(56.dp)) {
-            Text("My List is empty. Add titles from the hero or details screen.", color = BizzfyColors.Muted)
+            Text("My Teams is empty. Add matches, leagues, or replays from details.", color = BizzfyColors.Muted)
         }
         return
     }
     TvLazyColumn(Modifier.fillMaxSize().background(BizzfyColors.Background).padding(top = 24.dp)) {
         item {
             MediaRow(
-                title = "My List",
+                title = "My Teams & Games",
                 items = items,
                 onItemFocused = {},
-                onItemClick = { item -> if (item.kind == "live") onPlay(item) else onOpenDetails(item) }
+                onItemClick = { item -> if (item.kind == "live" || item.streams.isNotEmpty()) onPlay(item) else onOpenDetails(item) }
             )
         }
     }

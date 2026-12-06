@@ -16,18 +16,20 @@ import app.bizzfy.stream.ui.theme.BizzfyColors
 @Composable
 fun LiveTvScreen(
     items: List<MediaItem>,
-    onPlay: (MediaItem) -> Unit
+    onPlay: (MediaItem) -> Unit,
+    title: String = "Live Sports",
+    emptyMessage: String = "No sports content configured yet. Add your sports API/streams in assets/config.default.json."
 ) {
     if (items.isEmpty()) {
         Box(Modifier.fillMaxSize().background(BizzfyColors.Background).padding(56.dp)) {
-            Text("No live channels configured. Add them in assets/config.default.json.", color = BizzfyColors.Muted)
+            Text(emptyMessage, color = BizzfyColors.Muted)
         }
         return
     }
     TvLazyColumn(Modifier.fillMaxSize().background(BizzfyColors.Background).padding(top = 24.dp)) {
         item {
             MediaRow(
-                title = "Live TV",
+                title = title,
                 items = items,
                 onItemFocused = {},
                 onItemClick = onPlay

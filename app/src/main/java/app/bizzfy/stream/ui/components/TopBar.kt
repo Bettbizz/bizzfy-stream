@@ -47,9 +47,14 @@ fun TopBar(
         )
         Spacer(Modifier.width(28.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf(NavTab.SEARCH, NavTab.HOME, NavTab.LIVE, NavTab.MOVIES, NavTab.SHOWS, NavTab.MY_LIST).forEach { tab ->
+            listOf(NavTab.SEARCH, NavTab.HOME, NavTab.LIVE, NavTab.REPLAYS, NavTab.LEAGUES, NavTab.MY_LIST).forEach { tab ->
+                val label = when (tab) {
+                    NavTab.SEARCH -> "⌕ Search"
+                    NavTab.MY_LIST -> "My Teams"
+                    else -> tab.label
+                }
                 TopBarItem(
-                    label = if (tab == NavTab.SEARCH) "⌕ Search" else tab.label,
+                    label = label,
                     selected = tab == selected,
                     onClick = { onSelect(tab) }
                 )

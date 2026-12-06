@@ -63,7 +63,8 @@ class StaticJsonProvider(
     private fun matchesFilter(item: MediaItem, row: RowConfig): Boolean {
         val kindOk = row.filter.kind.isBlank() || item.kind.equals(row.filter.kind, ignoreCase = true)
         val featuredOk = row.filter.featured != true || item.featured
-        return kindOk && featuredOk
+        val bucketOk = row.filter.bucket.isBlank() || item.bucket.equals(row.filter.bucket, ignoreCase = true)
+        return kindOk && featuredOk && bucketOk
     }
 
     private fun flatten(item: MediaItem): List<MediaItem> {

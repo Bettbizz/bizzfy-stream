@@ -1,7 +1,7 @@
 {
   "version": 1,
   "app": {
-    "name": "Bizzfy Stream",
+    "name": "Bizzfy Sports",
     "region": "KE"
   },
   "sources": {
@@ -11,8 +11,8 @@
   "home": {
     "hero": {
       "mode": "auto_from_row",
-      "rowId": "trending",
-      "fallbackItemId": "nasa-live"
+      "rowId": "live_now",
+      "fallbackItemId": "live-sports-1"
     },
     "rows": [
       {
@@ -28,38 +28,48 @@
         "limit": 20
       },
       {
-        "id": "trending",
-        "title": "Trending",
+        "id": "starting_soon",
+        "title": "Starting Soon",
         "type": "provider",
-        "providerId": "vod",
+        "providerId": "events",
         "filter": {
-          "featured": true
+          "bucket": "soon"
         },
         "limit": 20
       },
       {
-        "id": "movies",
-        "title": "Movies",
+        "id": "today_matches",
+        "title": "Today's Matches",
         "type": "provider",
-        "providerId": "vod",
+        "providerId": "events",
         "filter": {
-          "kind": "movie"
+          "bucket": "today"
         },
         "limit": 20
       },
       {
-        "id": "shows",
-        "title": "TV Shows",
+        "id": "replays",
+        "title": "Replays & Highlights",
         "type": "provider",
         "providerId": "vod",
         "filter": {
-          "kind": "series"
+          "kind": "replay"
+        },
+        "limit": 20
+      },
+      {
+        "id": "leagues",
+        "title": "Top Leagues",
+        "type": "provider",
+        "providerId": "vod",
+        "filter": {
+          "kind": "league"
         },
         "limit": 20
       },
       {
         "id": "my_list",
-        "title": "My List",
+        "title": "My Teams & Games",
         "type": "local_my_list"
       }
     ]
@@ -68,24 +78,24 @@
     {
       "id": "live",
       "type": "static",
-      "title": "Live TV",
+      "title": "Live Sports",
       "items": [
         {
-          "id": "nasa-live",
+          "id": "live-sports-1",
           "kind": "live",
-          "title": "NASA TV Live",
-          "channelName": "NASA",
-          "description": "Public NASA live stream for testing the Live Now row and player.",
-          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NASA_logo.svg/320px-NASA_logo.svg.png",
-          "backdrop": "https://images-assets.nasa.gov/image/iss072e012345/iss072e012345~large.jpg",
-          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NASA_logo.svg/240px-NASA_logo.svg.png",
+          "title": "Bizzfy Sports Live 1",
+          "channelName": "Bizzfy Sports 1",
+          "description": "Live sports stream placeholder. Replace with your authorized sports stream/API link.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/EA_Sports_FC_24_logo.svg/640px-EA_Sports_FC_24_logo.svg.png",
+          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Football_pitch.svg/1280px-Football_pitch.svg.png",
+          "logo": "",
           "now": {
-            "title": "Live Coverage",
+            "title": "Live Match",
             "start": "",
             "end": ""
           },
           "next": {
-            "title": "NASA Programming",
+            "title": "Post-match",
             "start": ""
           },
           "featured": true,
@@ -93,27 +103,27 @@
             {
               "id": "main",
               "type": "hls",
-              "url": "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master_2000.m3u8",
+              "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
               "quality": "auto"
             }
           ]
         },
         {
-          "id": "mux-live-test",
+          "id": "live-sports-2",
           "kind": "live",
-          "title": "Test Live Channel",
-          "channelName": "Bizzfy Test",
-          "description": "Public test HLS stream for validating live playback.",
-          "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=400",
-          "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=1280",
+          "title": "Bizzfy Sports Live 2",
+          "channelName": "Bizzfy Sports 2",
+          "description": "Live sports stream placeholder. Replace with your authorized sports stream/API link.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Basketball.png/640px-Basketball.png",
+          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Basketball_court.svg/1280px-Basketball_court.svg.png",
           "logo": "",
           "now": {
-            "title": "Test Stream",
+            "title": "Live Game",
             "start": "",
             "end": ""
           },
           "next": {
-            "title": "Loop",
+            "title": "Studio Show",
             "start": ""
           },
           "featured": false,
@@ -129,175 +139,115 @@
       ]
     },
     {
-      "id": "vod",
+      "id": "events",
       "type": "static",
-      "title": "Movies & Shows",
+      "title": "Matches",
       "items": [
         {
-          "id": "bbb",
-          "kind": "movie",
-          "title": "Big Buck Bunny",
-          "year": 2008,
-          "rating": "G",
-          "runtimeMin": 10,
-          "genres": [
-            "Animation",
-            "Comedy",
-            "Family"
-          ],
-          "description": "A large rabbit deals with three bullying rodents. Open movie test asset for playback and UI validation.",
-          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/330px-Big_buck_bunny_poster_big.jpg",
-          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/1280px-Big_buck_bunny_poster_big.jpg",
+          "id": "match-1",
+          "kind": "live",
+          "title": "Arsenal vs Chelsea",
+          "channelName": "Premier League",
+          "description": "Test event card. Replace with your real match feed/stream link.",
+          "poster": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/480px-Premier_League_Logo.svg.png",
+          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Emirates_Stadium_east_side_at_dusk.jpg/1280px-Emirates_Stadium_east_side_at_dusk.jpg",
+          "logo": "",
+          "now": {
+            "title": "Kickoff 18:30",
+            "start": "",
+            "end": ""
+          },
+          "next": {
+            "title": "Full Time",
+            "start": ""
+          },
           "featured": true,
+          "bucket": "today",
           "streams": [
             {
-              "id": "hls",
+              "id": "main",
               "type": "hls",
               "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
               "quality": "auto"
-            },
-            {
-              "id": "mp4",
-              "type": "mp4",
-              "url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
-              "quality": "320p"
-            }
-          ],
-          "subtitles": []
-        },
-        {
-          "id": "sintel",
-          "kind": "movie",
-          "title": "Sintel",
-          "year": 2010,
-          "rating": "PG",
-          "runtimeMin": 15,
-          "genres": [
-            "Animation",
-            "Fantasy",
-            "Adventure"
-          ],
-          "description": "A lonely young woman searches for a baby dragon she calls Sintel. Open movie test asset.",
-          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Sintel_poster.jpg/330px-Sintel_poster.jpg",
-          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Sintel_poster.jpg/1280px-Sintel_poster.jpg",
-          "featured": true,
-          "streams": [
-            {
-              "id": "mp4",
-              "type": "mp4",
-              "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
-              "quality": "720p"
-            }
-          ],
-          "subtitles": []
-        },
-        {
-          "id": "tears-of-steel",
-          "kind": "movie",
-          "title": "Tears of Steel",
-          "year": 2012,
-          "rating": "PG-13",
-          "runtimeMin": 12,
-          "genres": [
-            "Sci-Fi",
-            "Action"
-          ],
-          "description": "In a post-apocalyptic world, a group of soldiers and scientists attempt to save the world. Open movie test asset.",
-          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Tos-poster.png/330px-Tos-poster.png",
-          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Tos-poster.png/1280px-Tos-poster.png",
-          "featured": false,
-          "streams": [
-            {
-              "id": "mp4",
-              "type": "mp4",
-              "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-              "quality": "720p"
-            }
-          ],
-          "subtitles": []
-        },
-        {
-          "id": "elephants-dream",
-          "kind": "movie",
-          "title": "Elephants Dream",
-          "year": 2006,
-          "rating": "PG",
-          "runtimeMin": 11,
-          "genres": [
-            "Animation",
-            "Sci-Fi"
-          ],
-          "description": "Two characters explore a surreal mechanical world. Open movie test asset.",
-          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Elephants_Dream_cover.jpg/330px-Elephants_Dream_cover.jpg",
-          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Elephants_Dream_cover.jpg/1280px-Elephants_Dream_cover.jpg",
-          "featured": false,
-          "streams": [
-            {
-              "id": "mp4",
-              "type": "mp4",
-              "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-              "quality": "720p"
-            }
-          ],
-          "subtitles": []
-        },
-        {
-          "id": "demo-series",
-          "kind": "series",
-          "title": "Bizzfy Demo Series",
-          "year": 2026,
-          "rating": "PG",
-          "runtimeMin": 10,
-          "genres": [
-            "Demo",
-            "Series"
-          ],
-          "description": "Demo series to validate series/details UI. Episodes use public test streams.",
-          "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=400",
-          "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=1280",
-          "featured": true,
-          "streams": [],
-          "seasons": [
-            {
-              "number": 1,
-              "episodes": [
-                {
-                  "id": "demo-s1e1",
-                  "kind": "movie",
-                  "title": "Episode 1 - Pilot",
-                  "description": "Pilot episode (test stream).",
-                  "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=400",
-                  "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=1280",
-                  "runtimeMin": 10,
-                  "streams": [
-                    {
-                      "id": "hls",
-                      "type": "hls",
-                      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-                      "quality": "auto"
-                    }
-                  ]
-                },
-                {
-                  "id": "demo-s1e2",
-                  "kind": "movie",
-                  "title": "Episode 2 - Next",
-                  "description": "Episode 2 (test stream).",
-                  "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=400",
-                  "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg?width=1280",
-                  "runtimeMin": 10,
-                  "streams": [
-                    {
-                      "id": "mp4",
-                      "type": "mp4",
-                      "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-                      "quality": "720p"
-                    }
-                  ]
-                }
-              ]
             }
           ]
+        },
+        {
+          "id": "match-2",
+          "kind": "live",
+          "title": "Lakers vs Warriors",
+          "channelName": "NBA",
+          "description": "Test event card. Replace with your real match feed/stream link.",
+          "poster": "https://upload.wikimedia.org/wikipedia/en/thumb/0/03/National_Basketball_Association_logo.svg/320px-National_Basketball_Association_logo.svg.png",
+          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Crypto.com_Arena_interior_2023.jpg/1280px-Crypto.com_Arena_interior_2023.jpg",
+          "logo": "",
+          "now": {
+            "title": "Starts Soon",
+            "start": "",
+            "end": ""
+          },
+          "next": {
+            "title": "Tip-off",
+            "start": ""
+          },
+          "featured": true,
+          "bucket": "soon",
+          "streams": [
+            {
+              "id": "main",
+              "type": "hls",
+              "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+              "quality": "auto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vod",
+      "type": "static",
+      "title": "Replays & Leagues",
+      "items": [
+        {
+          "id": "replay-1",
+          "kind": "replay",
+          "title": "Match Replay: Big Game",
+          "year": 2026,
+          "rating": "Sports",
+          "runtimeMin": 90,
+          "genres": [
+            "Football",
+            "Replay"
+          ],
+          "description": "Replay/highlight placeholder. Replace with your authorized replay link.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Football_%28soccer_ball%29.svg/640px-Football_%28soccer_ball%29.svg.png",
+          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Football_pitch.svg/1280px-Football_pitch.svg.png",
+          "featured": true,
+          "streams": [
+            {
+              "id": "main",
+              "type": "hls",
+              "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+              "quality": "auto"
+            }
+          ]
+        },
+        {
+          "id": "league-epl",
+          "kind": "league",
+          "title": "Premier League",
+          "year": 2026,
+          "rating": "League",
+          "runtimeMin": 0,
+          "genres": [
+            "Football",
+            "League"
+          ],
+          "description": "League hub placeholder. Replace with your league feed/API.",
+          "poster": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/480px-Premier_League_Logo.svg.png",
+          "backdrop": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Emirates_Stadium_east_side_at_dusk.jpg/1280px-Emirates_Stadium_east_side_at_dusk.jpg",
+          "featured": false,
+          "streams": []
         }
       ]
     }

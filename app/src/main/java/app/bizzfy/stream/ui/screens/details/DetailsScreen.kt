@@ -88,8 +88,14 @@ fun DetailsScreen(
         Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 72.dp, bottom = 72.dp).width(700.dp)
         ) {
+            val kicker = when (item.kind) {
+                "live" -> "LIVE SPORTS"
+                "replay" -> "REPLAY"
+                "league" -> "LEAGUE"
+                else -> item.kind.uppercase()
+            }
             Text(
-                text = if (item.kind == "live") "LIVE" else item.kind.uppercase(),
+                text = kicker,
                 color = if (item.kind == "live") BizzfyColors.Live else BizzfyColors.Muted,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -123,14 +129,20 @@ fun DetailsScreen(
             }
             Spacer(Modifier.height(22.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val playLabel = when (item.kind) {
+                    "live" -> "▶  Watch Live"
+                    "replay" -> "▶  Play Replay"
+                    "league" -> if (item.streams.isNotEmpty()) "▶  Play" else "▶  Open"
+                    else -> "▶  Play"
+                }
                 ActionButton(
-                    text = if (item.kind == "live") "▶  Watch Live" else "▶  Play",
+                    text = playLabel,
                     primary = true,
                     modifier = Modifier.focusRequester(playFocus),
                     onClick = { onPlay(item) }
                 )
                 ActionButton(
-                    text = if (saved) "✓  In My List" else "+  My List",
+                    text = if (saved) "✓  In My Teams" else "+  My Teams",
                     primary = false,
                     onClick = { onToggleMyList(item) }
                 )

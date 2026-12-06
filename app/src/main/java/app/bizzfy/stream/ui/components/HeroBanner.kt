@@ -97,8 +97,14 @@ fun HeroBanner(
                     .padding(start = 56.dp, bottom = 36.dp)
                     .width(620.dp)
             ) {
+                val kicker = when (item.kind) {
+                    "live" -> "LIVE SPORTS"
+                    "replay" -> "REPLAY"
+                    "league" -> "LEAGUE"
+                    else -> "FEATURED"
+                }
                 Text(
-                    text = if (item.kind == "live") "LIVE" else "FEATURED",
+                    text = kicker,
                     color = if (item.kind == "live") BizzfyColors.Live else BizzfyColors.Muted,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
@@ -148,18 +154,24 @@ fun HeroBanner(
                     Spacer(Modifier.height(18.dp))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val playLabel = when (item.kind) {
+                        "live" -> "▶  Watch Live"
+                        "replay" -> "▶  Play Replay"
+                        "league" -> "▶  Open League"
+                        else -> "▶  Play"
+                    }
                     HeroButton(
-                        text = if (item.kind == "live") "▶  Watch Live" else "▶  Play",
+                        text = playLabel,
                         primary = true,
                         onClick = { onPlay(item) }
                     )
                     HeroButton(
-                        text = "ℹ  More Info",
+                        text = "ℹ  Details",
                         primary = false,
                         onClick = { onMoreInfo(item) }
                     )
                     HeroButton(
-                        text = "+  My List",
+                        text = "+  My Teams",
                         primary = false,
                         onClick = { onMyList(item) }
                     )

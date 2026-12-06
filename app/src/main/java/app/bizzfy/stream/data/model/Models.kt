@@ -50,7 +50,8 @@ data class RowConfig(
 @Serializable
 data class RowFilter(
     val kind: String = "",
-    val featured: Boolean? = null
+    val featured: Boolean? = null,
+    val bucket: String = ""
 )
 
 @Serializable
@@ -66,7 +67,7 @@ data class ProviderConfig(
 @Serializable
 data class MediaItem(
     val id: String,
-    val kind: String, // movie | series | live
+    val kind: String, // live | replay | league | team | highlight
     val title: String,
     val description: String = "",
     val poster: String = "",
@@ -78,6 +79,7 @@ data class MediaItem(
     val genres: List<String> = emptyList(),
     val featured: Boolean = false,
     val channelName: String = "",
+    val bucket: String = "", // today | soon | replay etc.
     val now: ProgramInfo? = null,
     val next: ProgramInfo? = null,
     val streams: List<StreamSource> = emptyList(),
@@ -130,9 +132,9 @@ data class PlaybackInfo(
 enum class NavTab(val label: String, val route: String) {
     SEARCH("Search", "search"),
     HOME("Home", "home"),
-    LIVE("Live TV", "live"),
-    MOVIES("Movies", "movies"),
-    SHOWS("Shows", "shows"),
+    LIVE("Live", "live"),
+    REPLAYS("Replays", "catalog/replay"),
+    LEAGUES("Leagues", "catalog/league"),
     MY_LIST("My List", "mylist"),
     SETTINGS("Settings", "settings")
 }
