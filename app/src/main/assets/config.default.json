@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "app": {
+    "name": "Bizzfy Stream",
+    "region": "KE"
+  },
+  "sources": {
+    "tmdbApiKey": "",
+    "remoteConfigUrl": ""
+  },
+  "home": {
+    "hero": {
+      "mode": "auto_from_row",
+      "rowId": "trending",
+      "fallbackItemId": "nasa-live"
+    },
+    "rows": [
+      { "id": "continue_watching", "title": "Continue Watching", "type": "local_continue_watching" },
+      { "id": "live_now", "title": "Live Now", "type": "provider", "providerId": "live", "limit": 20 },
+      { "id": "trending", "title": "Trending", "type": "provider", "providerId": "vod", "filter": { "featured": true }, "limit": 20 },
+      { "id": "movies", "title": "Movies", "type": "provider", "providerId": "vod", "filter": { "kind": "movie" }, "limit": 20 },
+      { "id": "shows", "title": "TV Shows", "type": "provider", "providerId": "vod", "filter": { "kind": "series" }, "limit": 20 },
+      { "id": "my_list", "title": "My List", "type": "local_my_list" }
+    ]
+  },
+  "providers": [
+    {
+      "id": "live",
+      "type": "static",
+      "title": "Live TV",
+      "items": [
+        {
+          "id": "nasa-live",
+          "kind": "live",
+          "title": "NASA TV Live",
+          "channelName": "NASA",
+          "description": "Public NASA live stream for testing the Live Now row and player.",
+          "poster": "https://images-assets.nasa.gov/video/NASA%20TV%20Public/NASA%20TV%20Public~thumb.jpg",
+          "backdrop": "https://www.nasa.gov/wp-content/themes/nasa/assets/images/nasa-logo.svg",
+          "logo": "https://www.nasa.gov/wp-content/themes/nasa/assets/images/nasa-logo.svg",
+          "now": { "title": "Live Coverage", "start": "", "end": "" },
+          "next": { "title": "NASA Programming", "start": "" },
+          "featured": true,
+          "streams": [
+            {
+              "id": "main",
+              "type": "hls",
+              "url": "https://nasatv-lh.akamaihd.net/i/NASA_101@319270/master.m3u8",
+              "quality": "auto"
+            }
+          ]
+        },
+        {
+          "id": "mux-live-test",
+          "kind": "live",
+          "title": "Test Live Channel",
+          "channelName": "Bizzfy Test",
+          "description": "Public test HLS stream for validating live playback.",
+          "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+          "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+          "logo": "",
+          "now": { "title": "Test Stream", "start": "", "end": "" },
+          "next": { "title": "Loop", "start": "" },
+          "featured": false,
+          "streams": [
+            {
+              "id": "main",
+              "type": "hls",
+              "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+              "quality": "auto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vod",
+      "type": "static",
+      "title": "Movies & Shows",
+      "items": [
+        {
+          "id": "bbb",
+          "kind": "movie",
+          "title": "Big Buck Bunny",
+          "year": 2008,
+          "rating": "G",
+          "runtimeMin": 10,
+          "genres": ["Animation", "Comedy", "Family"],
+          "description": "A large rabbit deals with three bullying rodents. Open movie test asset for playback and UI validation.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/330px-Big_buck_bunny_poster_big.jpg",
+          "backdrop": "https://peach.blender.org/wp-content/uploads/bbb-splash.png",
+          "featured": true,
+          "streams": [
+            { "id": "hls", "type": "hls", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "auto" },
+            { "id": "mp4", "type": "mp4", "url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4", "quality": "320p" }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "sintel",
+          "kind": "movie",
+          "title": "Sintel",
+          "year": 2010,
+          "rating": "PG",
+          "runtimeMin": 15,
+          "genres": ["Animation", "Fantasy", "Adventure"],
+          "description": "A lonely young woman searches for a baby dragon she calls Sintel. Open movie test asset.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Sintel_poster.jpg/330px-Sintel_poster.jpg",
+          "backdrop": "https://durian.blender.org/wp-content/uploads/2010/09/sintel_poster.jpg",
+          "featured": true,
+          "streams": [
+            { "id": "mp4", "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", "quality": "720p" }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "tears-of-steel",
+          "kind": "movie",
+          "title": "Tears of Steel",
+          "year": 2012,
+          "rating": "PG-13",
+          "runtimeMin": 12,
+          "genres": ["Sci-Fi", "Action"],
+          "description": "In a post-apocalyptic world, a group of soldiers and scientists attempt to save the world. Open movie test asset.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Tos-poster.png/330px-Tos-poster.png",
+          "backdrop": "https://mango.blender.org/wp-content/uploads/2013/05/01_thom_celia_bridge.jpg",
+          "featured": false,
+          "streams": [
+            { "id": "mp4", "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", "quality": "720p" }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "elephants-dream",
+          "kind": "movie",
+          "title": "Elephants Dream",
+          "year": 2006,
+          "rating": "PG",
+          "runtimeMin": 11,
+          "genres": ["Animation", "Sci-Fi"],
+          "description": "Two characters explore a surreal mechanical world. Open movie test asset.",
+          "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Elephants_Dream_cover.jpg/330px-Elephants_Dream_cover.jpg",
+          "backdrop": "https://orange.blender.org/wp-content/themes/orange/images/common/ed_header.jpg",
+          "featured": false,
+          "streams": [
+            { "id": "mp4", "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", "quality": "720p" }
+          ],
+          "subtitles": []
+        },
+        {
+          "id": "demo-series",
+          "kind": "series",
+          "title": "Bizzfy Demo Series",
+          "year": 2026,
+          "rating": "PG",
+          "runtimeMin": 10,
+          "genres": ["Demo", "Series"],
+          "description": "Demo series to validate series/details UI. Episodes use public test streams.",
+          "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+          "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+          "featured": true,
+          "streams": [],
+          "seasons": [
+            {
+              "number": 1,
+              "episodes": [
+                {
+                  "id": "demo-s1e1",
+                  "kind": "movie",
+                  "title": "Episode 1 - Pilot",
+                  "description": "Pilot episode (test stream).",
+                  "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+                  "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+                  "runtimeMin": 10,
+                  "streams": [
+                    { "id": "hls", "type": "hls", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "auto" }
+                  ]
+                },
+                {
+                  "id": "demo-s1e2",
+                  "kind": "movie",
+                  "title": "Episode 2 - Next",
+                  "description": "Episode 2 (test stream).",
+                  "poster": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+                  "backdrop": "https://image.mux.com/x36xhzz/x36xhzz.jpg",
+                  "runtimeMin": 10,
+                  "streams": [
+                    { "id": "mp4", "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", "quality": "720p" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

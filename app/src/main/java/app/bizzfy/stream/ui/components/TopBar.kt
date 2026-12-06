@@ -1,0 +1,106 @@
+package app.bizzfy.stream.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Border
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Surface
+import androidx.tv.material3.Text
+import app.bizzfy.stream.data.model.NavTab
+import app.bizzfy.stream.ui.theme.BizzfyColors
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+fun TopBar(
+    selected: NavTab,
+    onSelect: (NavTab) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 48.dp, vertical = 20.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "BIZZFY",
+            color = BizzfyColors.Accent,
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = 1.sp
+        )
+        Spacer(Modifier.width(28.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            listOf(NavTab.SEARCH, NavTab.HOME, NavTab.LIVE, NavTab.MOVIES, NavTab.SHOWS, NavTab.MY_LIST).forEach { tab ->
+                TopBarItem(
+                    label = if (tab == NavTab.SEARCH) "⌕ Search" else tab.label,
+                    selected = tab == selected,
+                    onClick = { onSelect(tab) }
+                )
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        TopBarItem(
+            label = "Settings",
+            selected = selected == NavTab.SETTINGS,
+            onClick = { onSelect(NavTab.SETTINGS) }
+        )
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun TopBarItem(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        shape = ClickableSurfaceDefaults.shape(shape = RoundedCornerShape(6.dp)),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = Color.Transparent,
+            focusedContainerColor = BizzfyColors.Text,
+            pressedContainerColor = BizzfyColors.Text,
+        ),
+        contentColor = ClickableSurfaceDefaults.contentColor(
+            contentColor = if (selected) BizzfyColors.Text else BizzfyColors.Muted,
+            focusedContentColor = Color.Black,
+            pressedContentColor = Color.Black
+        ),
+        border = ClickableSurfaceDefaults.border(
+            focusedBorder = Border(BorderStrokeNone.width, BorderStrokeNone.color)
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f)
+    ) {
+        Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Text(
+                text = label,
+                fontSize = 15.sp,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            )
+        }
+    }
+}
+
+private object BorderStrokeNone {
+    val width = 0.dp
+    val color = Color.Transparent
+}
