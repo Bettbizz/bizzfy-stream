@@ -21,7 +21,6 @@ jobs:
           gradle-version: '8.9'
 
       - name: Inject football API key (if configured)
-        if: ${{ secrets.FOOTBALL_API_KEY != '' }}
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
