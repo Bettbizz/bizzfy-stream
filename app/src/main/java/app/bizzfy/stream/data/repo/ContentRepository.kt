@@ -52,13 +52,13 @@ class ContentRepository(
         val footballRows = runCatching { footballProvider.getHomeRows() }.getOrDefault(emptyList())
         android.util.Log.i("BizzfyFootball", "rows static=${staticRows.size} football=${footballRows.size}")
         if (footballRows.isEmpty()) return staticRows
+        // When football API is active, hide static placeholder rows to avoid mixing test data with real matches.
+        val apiOwnedIds = setOf("live_now", "starting_soon", "today_matches", "replays", "leagues")
         val byId = LinkedHashMap<String, HomeRow>()
-        // Football rows take priority for matching IDs; static fills the rest.
-        (footballRows + staticRows).forEach { row ->
-            val existing = byId[row.id]
-            if (existing == null) byId[row.id] = row
+        footballRows.forEach { byId[it.id] = it }
+        staticRows.forEach { row ->
+            if (row.id !in apiOwnedIds && byId[row.id] == null) byId[row.id] = row
         }
-        // Keep configured ordering stable by returning known rows; observeHomeRows applies config order anyway.
         return byId.values.toList()
     }
 

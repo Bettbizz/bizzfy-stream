@@ -37,17 +37,36 @@ class FootballApiProvider(
 
     fun isConfigured(): Boolean = api.enabled && api.baseUrl.isNotBlank() && api.apiKey.isNotBlank()
 
+    fun hasData(): Boolean = cachedMatches.isNotEmpty() || cachedLeagues.isNotEmpty()
+
     override suspend fun getHomeRows(): List<HomeRow> {
         if (!isConfigured()) return emptyList()
         refreshIfNeeded()
         val live = cachedMatches.filter { it.bucket == "live" }
-        val soon = cachedMatches.filter { it.bucket == "soon" }
-        val today = cachedMatches.filter { it.bucket == "today" || it.bucket == "upcoming" }
+        val upcoming = cachedMatches.filter { it.bucket != "live" }
+        val soon = upcoming.filter { it.bucket == "soon" }
+        val today = upcoming.filter { it.bucket == "today" }
+        val later = upcoming.filter { it.bucket == "upcoming" || it.bucket !in setOf("soon", "today") }
+
+        val startingSoonItems = when {
+            soon.isNotEmpty() -> soon
+            today.isNotEmpty() -> today
+            else -> upcoming
+        }
+        val todayItems = when {
+            soon.isNotEmpty() && today.isNotEmpty() -> today + later
+            soon.isNotEmpty() && today.isEmpty() -> later
+            today.isNotEmpty() -> later
+            else -> emptyList()
+        }
 
         return buildList {
             if (live.isNotEmpty()) add(HomeRow("live_now", "Live Now", live.take(20)))
-            if (soon.isNotEmpty()) add(HomeRow("starting_soon", "Starting Soon", soon.take(20)))
-            if (today.isNotEmpty()) add(HomeRow("today_matches", "Today's Matches", today.take(20)))
+            if (startingSoonItems.isNotEmpty()) add(HomeRow("starting_soon", "Starting Soon", startingSoonItems.take(20)))
+            if (todayItems.isNotEmpty()) add(HomeRow("today_matches", "Today's Matches", todayItems.take(20)))
+            if (startingSoonItems.isEmpty() && todayItems.isEmpty() && upcoming.isNotEmpty()) {
+                add(HomeRow("today_matches", "Upcoming Matches", upcoming.take(20)))
+            }
             if (cachedLeagues.isNotEmpty()) add(HomeRow("leagues", "Top Leagues", cachedLeagues.take(20)))
         }
     }
