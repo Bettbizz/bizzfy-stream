@@ -21,7 +21,22 @@ data class AppMeta(
 @Serializable
 data class SourceConfig(
     val tmdbApiKey: String = "",
-    val remoteConfigUrl: String = ""
+    val remoteConfigUrl: String = "",
+    val footballApi: FootballApiConfig = FootballApiConfig()
+)
+
+@Serializable
+data class FootballApiConfig(
+    val enabled: Boolean = false,
+    val baseUrl: String = "",
+    val apiKey: String = "",
+    val apiHost: String = "",
+    val leaguesPath: String = "/leagues",
+    val matchesPath: String = "/matches",
+    val liveMatchesPath: String = "/matches/live",
+    val authHeader: String = "x-rapidapi-key",
+    val hostHeader: String = "x-rapidapi-host",
+    val useRapidApiHeaders: Boolean = true
 )
 
 @Serializable

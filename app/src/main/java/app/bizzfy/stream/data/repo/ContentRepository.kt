@@ -8,6 +8,7 @@ import app.bizzfy.stream.data.local.WatchProgressEntity
 import app.bizzfy.stream.data.model.HomeRow
 import app.bizzfy.stream.data.model.MediaItem
 import app.bizzfy.stream.data.model.PlaybackInfo
+import app.bizzfy.stream.data.provider.FootballApiProvider
 import app.bizzfy.stream.data.provider.StaticJsonProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -20,40 +21,60 @@ class ContentRepository(
     private val context: Context,
     private val db: AppDatabase
 ) {
-    private val provider by lazy { StaticJsonProvider(ConfigLoader.load(context)) }
+    private val config by lazy { ConfigLoader.load(context) }
+    private val staticProvider by lazy { StaticJsonProvider(config) }
+    private val footballProvider by lazy { FootballApiProvider(config) }
     private val watchDao = db.watchProgressDao()
     private val myListDao = db.myListDao()
 
     fun observeHomeRows(): Flow<List<HomeRow>> {
-        val staticRowsFlow = flow {
-            emit(withContext(Dispatchers.IO) { provider.getHomeRows() })
+        val remoteRowsFlow = flow {
+            emit(withContext(Dispatchers.IO) { buildProviderRows() })
         }
         val continueFlow = watchDao.observeRecent().map { list -> list.map { it.toMediaItem(progressMs = it.positionMs, durationMs = it.durationMs) } }
         val myListFlow = myListDao.observeAll().map { list -> list.map { it.toMediaItem() } }
 
-        return combine(staticRowsFlow, continueFlow, myListFlow) { staticRows, continueItems, myListItems ->
-            val configRows = provider.getConfig().home.rows
+        return combine(remoteRowsFlow, continueFlow, myListFlow) { providerRows, continueItems, myListItems ->
+            val configRows = config.home.rows
             configRows.mapNotNull { rowCfg ->
                 when (rowCfg.type) {
                     "local_continue_watching" -> if (continueItems.isEmpty()) null else HomeRow(rowCfg.id, rowCfg.title, continueItems)
                     "local_my_list" -> if (myListItems.isEmpty()) null else HomeRow(rowCfg.id, rowCfg.title, myListItems)
-                    "provider" -> staticRows.firstOrNull { it.id == rowCfg.id }
+                    "provider" -> providerRows.firstOrNull { it.id == rowCfg.id }
                     else -> null
                 }
             }
         }
     }
 
+    private suspend fun buildProviderRows(): List<HomeRow> {
+        val staticRows = runCatching { staticProvider.getHomeRows() }.getOrDefault(emptyList())
+        val footballRows = runCatching { footballProvider.getHomeRows() }.getOrDefault(emptyList())
+        if (footballRows.isEmpty()) return staticRows
+        val byId = LinkedHashMap<String, HomeRow>()
+        // Football rows take priority for matching IDs; static fills the rest.
+        (footballRows + staticRows).forEach { row ->
+            val existing = byId[row.id]
+            if (existing == null) byId[row.id] = row
+        }
+        // Keep configured ordering stable by returning known rows; observeHomeRows applies config order anyway.
+        return byId.values.toList()
+    }
+
     suspend fun getItem(itemId: String): MediaItem? = withContext(Dispatchers.IO) {
-        provider.getById(itemId)
+        footballProvider.getById(itemId) ?: staticProvider.getById(itemId)
     }
 
     suspend fun search(query: String): List<MediaItem> = withContext(Dispatchers.IO) {
-        provider.search(query)
+        val remote = runCatching { footballProvider.search(query) }.getOrDefault(emptyList())
+        if (remote.isNotEmpty()) remote
+        else staticProvider.search(query)
     }
 
     suspend fun getPlayback(itemId: String): PlaybackInfo? = withContext(Dispatchers.IO) {
-        val base = provider.getPlayback(itemId) ?: return@withContext null
+        val base = runCatching { footballProvider.getPlayback(itemId) }.getOrNull()
+            ?: staticProvider.getPlayback(itemId)
+            ?: return@withContext null
         val progress = watchDao.get(itemId)
         val start = when {
             progress == null -> 0L

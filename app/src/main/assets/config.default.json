@@ -6,7 +6,19 @@
   },
   "sources": {
     "tmdbApiKey": "",
-    "remoteConfigUrl": ""
+    "remoteConfigUrl": "",
+    "footballApi": {
+      "enabled": false,
+      "baseUrl": "https://football-live-streaming-api.p.rapidapi.com",
+      "apiKey": "",
+      "apiHost": "football-live-streaming-api.p.rapidapi.com",
+      "leaguesPath": "/leagues",
+      "matchesPath": "/matches?popular=true",
+      "liveMatchesPath": "/matches/live",
+      "authHeader": "x-rapidapi-key",
+      "hostHeader": "x-rapidapi-host",
+      "useRapidApiHeaders": true
+    }
   },
   "home": {
     "hero": {
