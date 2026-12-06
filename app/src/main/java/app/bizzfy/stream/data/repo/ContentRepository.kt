@@ -50,6 +50,7 @@ class ContentRepository(
     private suspend fun buildProviderRows(): List<HomeRow> {
         val staticRows = runCatching { staticProvider.getHomeRows() }.getOrDefault(emptyList())
         val footballRows = runCatching { footballProvider.getHomeRows() }.getOrDefault(emptyList())
+        android.util.Log.i("BizzfyFootball", "rows static=${staticRows.size} football=${footballRows.size}")
         if (footballRows.isEmpty()) return staticRows
         val byId = LinkedHashMap<String, HomeRow>()
         // Football rows take priority for matching IDs; static fills the rest.

@@ -91,11 +91,15 @@ class FootballApiProvider(
         val now = System.currentTimeMillis()
         if (!force && cachedMatches.isNotEmpty() && now - cachedAt < cacheTtlMs) return
         runCatching {
+            android.util.Log.i("BizzfyFootball", "refresh start enabled=${api.enabled} base=${api.baseUrl} key=${if (api.apiKey.isBlank()) "EMPTY" else "set"}")
             val leagues = fetchLeagues()
             val matches = fetchMatches()
+            android.util.Log.i("BizzfyFootball", "refresh fetched leagues=${leagues.size} matches=${matches.size}")
             if (leagues.isNotEmpty()) cachedLeagues = leagues
             if (matches.isNotEmpty()) cachedMatches = matches
             if (leagues.isNotEmpty() || matches.isNotEmpty()) cachedAt = now
+        }.onFailure {
+            android.util.Log.e("BizzfyFootball", "refresh failed ${it.javaClass.simpleName}: ${it.message}")
         }
     }
 
@@ -282,13 +286,16 @@ class FootballApiProvider(
         }
         reqBuilder.header("Accept", "application/json")
         return try {
+            android.util.Log.i("BizzfyFootball", "GET $url")
             client.newCall(reqBuilder.build()).execute().use { resp ->
-                if (!resp.isSuccessful) return null
                 val body = resp.body?.string().orEmpty()
+                android.util.Log.i("BizzfyFootball", "RESP ${resp.code} ${url} bytes=${body.length}")
+                if (!resp.isSuccessful) return null
                 if (body.isBlank()) return null
                 json.parseToJsonElement(body).jsonObject
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            android.util.Log.e("BizzfyFootball", "ERR $url ${e.javaClass.simpleName}: ${e.message}")
             null
         }
     }
