@@ -99,7 +99,12 @@ fun MediaCard(
         Box(modifier = Modifier.width(cardWidth).height(cardHeight)) {
             if (image.isNotBlank()) {
                 AsyncImage(
-                    model = image,
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(image)
+                        .size(if (item.kind == "live") 480 else 360, if (item.kind == "live") 270 else 202)
+                        .crossfade(false)
+                        .allowHardware(true)
+                        .build(),
                     contentDescription = item.title,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.matchParentSize()

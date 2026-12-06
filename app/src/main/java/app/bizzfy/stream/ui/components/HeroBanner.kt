@@ -29,6 +29,8 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import androidx.compose.foundation.BorderStroke
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import androidx.compose.ui.platform.LocalContext
 import app.bizzfy.stream.data.model.MediaItem
 import app.bizzfy.stream.ui.theme.BizzfyColors
 
@@ -47,16 +49,15 @@ fun HeroBanner(
             .height(420.dp)
             .background(BizzfyColors.Background)
     ) {
-        if (item != null && item.backdrop.isNotBlank()) {
+        if (item != null && (item.backdrop.isNotBlank() || item.poster.isNotBlank())) {
+            val model = item.backdrop.ifBlank { item.poster }
             AsyncImage(
-                model = item.backdrop,
-                contentDescription = item.title,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else if (item != null && item.poster.isNotBlank()) {
-            AsyncImage(
-                model = item.poster,
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(model)
+                    .size(1280, 720)
+                    .crossfade(false)
+                    .allowHardware(true)
+                    .build(),
                 contentDescription = item.title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()

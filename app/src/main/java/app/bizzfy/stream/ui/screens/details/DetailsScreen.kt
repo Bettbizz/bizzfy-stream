@@ -34,6 +34,8 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import androidx.compose.foundation.BorderStroke
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import androidx.compose.ui.platform.LocalContext
 import app.bizzfy.stream.data.model.MediaItem
 import app.bizzfy.stream.ui.theme.BizzfyColors
 import kotlinx.coroutines.flow.Flow
@@ -64,7 +66,12 @@ fun DetailsScreen(
 
         if (item.backdrop.isNotBlank() || item.poster.isNotBlank()) {
             AsyncImage(
-                model = item.backdrop.ifBlank { item.poster },
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(item.backdrop.ifBlank { item.poster })
+                    .size(1280, 720)
+                    .crossfade(false)
+                    .allowHardware(true)
+                    .build(),
                 contentDescription = item.title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
