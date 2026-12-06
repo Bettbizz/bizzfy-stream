@@ -27,6 +27,7 @@ import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import androidx.compose.foundation.BorderStroke
 import coil.compose.AsyncImage
 import app.bizzfy.stream.data.model.MediaItem
 import app.bizzfy.stream.ui.theme.BizzfyColors
@@ -193,8 +194,8 @@ private fun HeroButton(
             pressedContentColor = Color.Black
         ),
         border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, if (primary) Color.Transparent else Color(0x55FFFFFF))),
-            focusedBorder = Border(BorderStroke(2.dp, BizzfyColors.Focus))
+            border = Border(BorderStroke(1.dp, if (primary) Color.Transparent else Color(0x55FFFFFF)), shape = RoundedCornerShape(4.dp)),
+            focusedBorder = Border(BorderStroke(2.dp, BizzfyColors.Focus), shape = RoundedCornerShape(4.dp))
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f)
     ) {
@@ -207,5 +208,3 @@ private fun HeroButton(
     }
 }
 
-// small helper to avoid importing BorderStroke name clash in all places
-private fun BorderStroke(width: androidx.compose.ui.unit.Dp, color: Color) = androidx.tv.material3.BorderStroke(width, color)

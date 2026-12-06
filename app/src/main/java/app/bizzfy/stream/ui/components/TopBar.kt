@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -72,6 +71,7 @@ private fun TopBarItem(
     selected: Boolean,
     onClick: () -> Unit
 ) {
+    val contentColor = if (selected) BizzfyColors.Text else BizzfyColors.Muted
     Surface(
         onClick = onClick,
         shape = ClickableSurfaceDefaults.shape(shape = RoundedCornerShape(6.dp)),
@@ -79,14 +79,15 @@ private fun TopBarItem(
             containerColor = Color.Transparent,
             focusedContainerColor = BizzfyColors.Text,
             pressedContainerColor = BizzfyColors.Text,
-        ),
-        contentColor = ClickableSurfaceDefaults.contentColor(
-            contentColor = if (selected) BizzfyColors.Text else BizzfyColors.Muted,
+            contentColor = contentColor,
             focusedContentColor = Color.Black,
             pressedContentColor = Color.Black
         ),
         border = ClickableSurfaceDefaults.border(
-            focusedBorder = Border(BorderStrokeNone.width, BorderStrokeNone.color)
+            focusedBorder = Border(
+                border = androidx.compose.foundation.BorderStroke(2.dp, BizzfyColors.Focus),
+                shape = RoundedCornerShape(6.dp)
+            )
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f)
     ) {
@@ -98,9 +99,4 @@ private fun TopBarItem(
             )
         }
     }
-}
-
-private object BorderStrokeNone {
-    val width = 0.dp
-    val color = Color.Transparent
 }
