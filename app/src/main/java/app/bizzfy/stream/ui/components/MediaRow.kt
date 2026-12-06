@@ -31,6 +31,8 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Text
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import androidx.compose.ui.platform.LocalContext
 import app.bizzfy.stream.data.model.MediaItem
 import app.bizzfy.stream.ui.theme.BizzfyColors
 
